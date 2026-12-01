@@ -1,0 +1,636 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    font-size: 18px;
+}
+
+.threadshare-theme {
+    background-color: #FAF8F5;
+    color: #1C2421;
+    font-family: Figtree, sans-serif;
+}
+
+.threadshare-theme:has(.threadshare-admin-sidebar) {
+    min-height: 100vh;
+    padding-left: 210px;
+    background-color: #f6f8fb;
+    color: #1C2421;
+    transition: padding-left 200ms ease;
+}
+
+.threadshare-theme:has(.threadshare-admin-sidebar--collapsed) {
+    padding-left: 88px;
+}
+
+.threadshare-admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    display: flex;
+    width: 210px;
+    flex-direction: column;
+    border-right: 1px solid #edf0f4;
+    background: #fff;
+    transition: width 200ms ease;
+}
+
+.threadshare-admin-sidebar--collapsed {
+    width: 88px;
+}
+
+.threadshare-sidebar-toggle {
+    display: flex;
+    height: 32px;
+    width: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #8b91a6;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.threadshare-sidebar-toggle--expanded {
+    height: 40px;
+    width: 40px;
+}
+
+.threadshare-sidebar-toggle:hover {
+    background: #f3f5f8;
+    color: #0E4735;
+}
+
+.threadshare-sidebar-group-label {
+    padding: 0 10px 4px;
+    color: #64707d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.threadshare-sidebar-link {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 7px;
+    padding: 0 10px;
+    color: #64707d;
+    font-size: 11px;
+    font-weight: 500;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.threadshare-sidebar-link:hover {
+    background: #f3f5f8;
+    color: #1C2421;
+}
+
+.threadshare-sidebar-link--active,
+.threadshare-sidebar-link--active:hover {
+    background: #0E4735;
+    color: #fff;
+}
+
+.threadshare-admin-sidebar--collapsed .threadshare-sidebar-link {
+    min-height: 56px;
+}
+
+.threadshare-admin-mobile-header {
+    display: none;
+}
+
+.threadshare-admin-theme h1 {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    font-family: Figtree, sans-serif;
+}
+
+.threadshare-admin-theme h2 {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-family: Figtree, sans-serif;
+}
+
+.threadshare-admin-theme h3,
+.threadshare-admin-theme h4,
+.threadshare-admin-theme h5,
+.threadshare-admin-theme h6 {
+    font-family: Figtree, sans-serif;
+}
+
+.threadshare-dashboard-enter {
+    animation: threadshare-dashboard-rise 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.threadshare-dashboard-enter--1 {
+    animation-delay: 80ms;
+}
+
+.threadshare-dashboard-enter--2 {
+    animation-delay: 160ms;
+}
+
+.threadshare-dashboard-enter--3 {
+    animation-delay: 240ms;
+}
+
+.threadshare-dashboard-enter--4 {
+    animation-delay: 320ms;
+}
+
+.threadshare-dashboard-card {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.threadshare-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(27, 39, 57, 0.09);
+}
+
+.threadshare-dashboard-chart-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: threadshare-dashboard-chart-draw 1.15s ease-out 180ms forwards;
+}
+
+.threadshare-dashboard-chart-line--delayed {
+    animation-delay: 380ms;
+}
+
+@keyframes threadshare-dashboard-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes threadshare-dashboard-chart-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.threadshare-admin-theme input:not([type='checkbox']):not([type='radio']),
+.threadshare-admin-theme select,
+.threadshare-admin-theme textarea {
+    border-color: #eef0f6;
+    border-radius: 0.5rem;
+}
+
+.threadshare-admin-theme input:focus,
+.threadshare-admin-theme select:focus,
+.threadshare-admin-theme textarea:focus {
+    --tw-ring-color: #0E4735;
+    border-color: #0E4735;
+}
+
+.threadshare-theme.threadshare-landing {
+    background-color: #fff;
+}
+
+.threadshare-landing .landing-hero {
+    background:
+        radial-gradient(ellipse at 82% 50%, rgba(226, 236, 224, 0.72), transparent 42%),
+        linear-gradient(115deg, #fff 45%, #fafbf8 100%);
+}
+
+.threadshare-landing .landing-hero-copy {
+    animation: landing-rise-in 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.threadshare-landing .landing-hero-art {
+    animation: landing-art-in 950ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.threadshare-landing .landing-float {
+    translate: 0 0;
+    will-change: translate;
+}
+
+.threadshare-landing .landing-float--slow {
+    animation: landing-float 7s ease-in-out 900ms infinite;
+}
+
+.threadshare-landing .landing-float--medium {
+    animation: landing-float 6s ease-in-out 1.2s infinite reverse;
+}
+
+.threadshare-landing .landing-float--fast {
+    animation: landing-float 5s ease-in-out 1.5s infinite;
+}
+
+.threadshare-landing .landing-photo-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1100ms ease-in-out, transform 3800ms ease-out;
+}
+
+.threadshare-landing .landing-photo-layer.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.threadshare-landing .landing-hero-art:focus-visible {
+    outline: 2px solid #0E4735;
+    outline-offset: 4px;
+    border-radius: 1rem;
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal-item] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal].is-visible [data-reveal-item] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal].is-visible [data-reveal-item]:nth-child(1) {
+    transition-delay: 80ms;
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal].is-visible [data-reveal-item]:nth-child(2) {
+    transition-delay: 180ms;
+}
+
+.threadshare-landing.landing-motion-ready [data-reveal].is-visible [data-reveal-item]:nth-child(3) {
+    transition-delay: 280ms;
+}
+
+.threadshare-landing .landing-impact-donut-segment {
+    transition: stroke-dashoffset 800ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal]:not(.is-visible) .landing-impact-donut-segment {
+    stroke-dashoffset: var(--impact-progress);
+}
+
+.threadshare-landing .landing-impact-stat {
+    transition: opacity 420ms ease-out, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal]:not(.is-visible) .landing-impact-stat {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-stat:nth-child(1) {
+    transition-delay: 70ms;
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-stat:nth-child(2) {
+    transition-delay: 140ms;
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-stat:nth-child(3) {
+    transition-delay: 210ms;
+}
+
+.threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-stat:nth-child(4) {
+    transition-delay: 280ms;
+}
+
+.threadshare-landing .landing-program-card {
+    transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 450ms ease;
+}
+
+.threadshare-landing .landing-program-card:nth-child(2) {
+    transition-delay: 100ms;
+}
+
+.threadshare-landing .landing-program-card:nth-child(3) {
+    transition-delay: 200ms;
+}
+
+.threadshare-landing .landing-program-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 36px rgba(30, 35, 30, 0.13);
+}
+
+.threadshare-landing .landing-program-card img {
+    transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.threadshare-landing .landing-program-card:hover img {
+    transform: scale(1.045);
+}
+
+.threadshare-landing .landing-route-path {
+    stroke-dasharray: 1100;
+    stroke-dashoffset: 1100;
+    transition: stroke-dashoffset 1500ms cubic-bezier(0.2, 0.75, 0.25, 1) 250ms;
+}
+
+.threadshare-landing .landing-how-grid.is-visible .landing-route-path {
+    stroke-dashoffset: 0;
+}
+
+.threadshare-landing .landing-step {
+    transition: transform 600ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 600ms ease;
+}
+
+.threadshare-landing.landing-motion-ready .landing-how-grid:not(.is-visible) .landing-step {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.threadshare-landing .landing-how-grid.is-visible .landing-step:nth-of-type(1) {
+    transition-delay: 350ms;
+}
+
+.threadshare-landing .landing-how-grid.is-visible .landing-step:nth-of-type(2) {
+    transition-delay: 500ms;
+}
+
+.threadshare-landing .landing-how-grid.is-visible .landing-step:nth-of-type(3) {
+    transition-delay: 650ms;
+}
+
+@keyframes landing-rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes landing-art-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes landing-float {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+.threadshare-theme h1,
+.threadshare-theme h2,
+.threadshare-theme h3,
+.threadshare-theme h4,
+.threadshare-theme h5,
+.threadshare-theme h6 {
+    color: #1C2421;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.threadshare-theme h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+.threadshare-theme h2 {
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.threadshare-theme h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.threadshare-theme h4,
+.threadshare-theme h5,
+.threadshare-theme h6 {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.threadshare-theme:not(.threadshare-landing) h1,
+.threadshare-theme:not(.threadshare-landing) h2,
+.threadshare-theme:not(.threadshare-landing) h3,
+.threadshare-theme:not(.threadshare-landing) h4,
+.threadshare-theme:not(.threadshare-landing) h5,
+.threadshare-theme:not(.threadshare-landing) h6 {
+    font-family: Figtree, sans-serif;
+}
+
+.threadshare-theme input:not([type='checkbox']):not([type='radio']),
+.threadshare-theme select,
+.threadshare-theme textarea {
+    border-color: #D8D2C9;
+    border-radius: 0.75rem;
+}
+
+.threadshare-theme input:focus,
+.threadshare-theme select:focus,
+.threadshare-theme textarea:focus {
+    --tw-ring-color: #0E4735;
+    border-color: #0E4735;
+}
+
+.threadshare-theme .threadshare-nav {
+    border-color: #E8E2D9;
+    background-color: #FAF8F5;
+}
+
+.threadshare-theme button:not(:disabled) {
+    cursor: pointer;
+    transition:
+        transform 180ms ease-out,
+        box-shadow 180ms ease-out,
+        background-color 180ms ease-out,
+        border-color 180ms ease-out,
+        color 180ms ease-out;
+}
+
+.threadshare-theme button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.threadshare-theme button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+.threadshare-theme button:not(:disabled):focus-visible {
+    outline: 2px solid #0E4735;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .threadshare-landing *,
+    .threadshare-landing *::before,
+    .threadshare-landing *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .threadshare-landing.landing-motion-ready [data-reveal],
+    .threadshare-landing.landing-motion-ready [data-reveal-item],
+    .threadshare-landing.landing-motion-ready .landing-how-grid:not(.is-visible) .landing-step {
+        opacity: 1;
+        transform: none;
+    }
+
+    .threadshare-landing.landing-motion-ready #about [data-reveal]:not(.is-visible) .landing-impact-stat,
+    .threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-stat {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .threadshare-landing.landing-motion-ready #about [data-reveal]:not(.is-visible) .landing-impact-donut-segment,
+    .threadshare-landing.landing-motion-ready #about [data-reveal].is-visible .landing-impact-donut-segment {
+        stroke-dashoffset: 0;
+        transition: none;
+    }
+
+    .threadshare-admin-dashboard *,
+    .threadshare-admin-dashboard *::before,
+    .threadshare-admin-dashboard *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .threadshare-theme button:not(:disabled) {
+        transition: none;
+    }
+
+    .threadshare-theme button:not(:disabled):hover,
+    .threadshare-theme button:not(:disabled):active {
+        transform: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .threadshare-theme:has(.threadshare-admin-sidebar) {
+        padding-left: 0;
+        padding-top: 64px;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+
+    .threadshare-theme .threadshare-admin-sidebar {
+        display: none;
+    }
+
+    .threadshare-theme .threadshare-admin-mobile-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 60;
+        display: flex;
+        height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #eef0f6;
+        background: #fff;
+        padding: 0 16px;
+    }
+
+    .threadshare-theme:has(.threadshare-admin-sidebar) main {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .threadshare-mobile-bottom-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 40;
+        display: flex;
+        min-height: calc(64px + env(safe-area-inset-bottom));
+        align-items: stretch;
+        justify-content: space-around;
+        border-top: 1px solid #e7e9ed;
+        background: #fff;
+        padding: 4px 8px env(safe-area-inset-bottom);
+    }
+
+    .threadshare-mobile-bottom-nav__item {
+        display: flex;
+        min-width: 0;
+        min-height: 52px;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border-radius: 10px;
+        color: #64707d;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .threadshare-mobile-bottom-nav__item--active {
+        color: #0E4735;
+    }
+
+    .threadshare-mobile-bottom-nav__item:focus-visible {
+        outline: 2px solid #0E4735;
+        outline-offset: -2px;
+    }
+
+    .threadshare-mobile-more-menu {
+        position: fixed;
+        inset: auto 0 calc(64px + env(safe-area-inset-bottom));
+        z-index: 45;
+        max-height: calc(100dvh - 144px - env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-top: 1px solid #e7e9ed;
+        background: #fff;
+        padding: 12px 16px;
+        box-shadow: 0 -12px 28px rgb(28 36 33 / 10%);
+    }
+
+    .threadshare-mobile-more-menu .threadshare-sidebar-link {
+        min-height: 44px;
+    }
+}
+
+@media (min-width: 768px) {
+    .threadshare-mobile-bottom-nav,
+    .threadshare-mobile-more-menu {
+        display: none;
+    }
+}
